@@ -283,16 +283,17 @@ const data = {
 
 try {
 
-  await fetch(SCRIPT_URL,{
-    method:"POST",
-    headers:{
-      "Content-Type":"application/json"
-    },
-    body:JSON.stringify(data)
-  });
+  await fetch(SCRIPT_URL, {
+  method: "POST",
+  mode: "no-cors",
+  headers: {
+    "Content-Type": "text/plain"
+  },
+  body: JSON.stringify(data)
+});
 
-  document.getElementById("success").style.display="block";
-  this.reset();
+document.getElementById("success").style.display = "block";
+this.reset();
 
 } catch(error){
   console.error(error);
